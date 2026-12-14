@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lumina Auto Care</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lumina">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--line:#2a2418;--gold:#e9a93a;--gold2:#b9772a;--tx:#f3efe6;--mut:#9a9385;--ok:#6fbf7f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Manrope,system-ui,sans-serif;max-width:640px;margin:auto;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3,.brand{font-family:Cinzel,serif;letter-spacing:.06em;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.logo{font:700 34px Cinzel,serif;color:var(--gold);line-height:1}
+.brand{font-size:19px}.brand small{display:block;font:500 10px Manrope;letter-spacing:.35em;color:var(--gold);margin-top:2px}
+.who{margin-left:auto;font-size:12px;color:var(--mut);text-align:right}
+.who a{color:var(--gold)}
+main{padding:16px 16px 100px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;display:flex;background:#0e0e0e;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:13px 4px;font:500 12px Manrope;cursor:pointer}
+nav button.on{color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mut{color:var(--mut);font-size:13px}.gold{color:var(--gold)}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;background:#0c0c0c;border:1px solid #3a3222;color:var(--tx);border-radius:8px;padding:11px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:72px;resize:vertical}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#140d00;border:0;border-radius:10px;padding:13px 18px;font:700 14px Manrope;cursor:pointer;width:100%;margin-top:16px}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold)}
+.btn.sm{width:auto;padding:8px 12px;margin:0;font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{flex:none;border:1px solid var(--line);background:none;color:var(--mut);border-radius:20px;padding:7px 13px;font:500 13px Manrope;cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#111;cursor:zoom-in}
+.add{width:84px;height:84px;border:1px dashed var(--gold2);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-size:12px;text-align:center;cursor:pointer;margin:0}
+.tag{font-size:11px;padding:3px 9px;border-radius:12px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:#2d4a33}.tag.go{color:var(--gold);border-color:var(--gold2)}
+.sv{display:grid;grid-template-columns:1fr 100px 36px;gap:8px;margin-top:8px}
+.sv button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:700 22px Cinzel;color:var(--gold)}
+.modal{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.modal>div{max-width:620px;margin:auto;padding-bottom:40px}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+h2{font-size:18px;margin:4px 0 14px}h3{font-size:13px;color:var(--gold);margin:16px 0 6px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#140d00;padding:10px 18px;border-radius:20px;font-weight:700;z-index:50;max-width:90%;text-align:center}
+.login{padding-top:40px;text-align:center}.login .logo{font-size:64px}
+.login form{text-align:left;margin-top:20px}
+.err{color:#e57373;font-size:13px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="logo">L</div><div class="brand">LUMINA<small>AUTO CARE</small></div><div class="who" id="who"></div></header>
+<main id="app"><div class="empty">Carregando…</div></main>
+<nav id="nav"></nav>
+
+<script type="module">
+/* ====== CONFIGURAÇÃO — preencher antes de publicar ====== */
+const CONFIG = {
+  apiKey: "AIzaSyDztwLQdEbbgs-Rjf2fVp3qlUETI9-6FqY",
+  authDomain: "lumina-auto-care.firebaseapp.com",
+  projectId: "lumina-auto-care",
+  storageBucket: "lumina-auto-care.firebasestorage.app",
+  messagingSenderId: "1061863536508",
+  appId: "1:1061863536508:web:9bc64d035c8b14b45d96f9"
+};
+const DONO_EMAIL = "luiz.matheus2@hotmail.com"; // o mesmo e-mail usado nas regras do banco
+/* ======================================================== */
+
+import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,getDoc,onSnapshot,query,where,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app=initializeApp(CONFIG),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fdate=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const total=a=>(a.servicos||[]).reduce((s,x)=>s+(Number(x.valor)||0),0);
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
+const msgErro=e=>({'auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Aguarde um pouco e tente de novo.','auth/email-already-in-use':'Este e-mail já está cadastrado.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/network-request-failed':'Sem conexão com a internet.'}[e.code]||'Algo deu errado. Tente novamente.');
+
+let user=null,isOwner=false,perfil=null,ops=[],ats=[],cls=[],tab='lista',filtro='todos',draft=null,unsubs=[];
+const fotoCache={};
+
+/* ---------- Login ---------- */
+function telaLogin(erro=''){
+  $('#who').innerHTML='';$('#nav').innerHTML='';
+  $('#app').innerHTML=`<div class="login"><div class="logo">L</div><h1 style="margin-top:8px">LUMINA</h1><div class="gold" style="letter-spacing:.35em;font-size:11px">AUTO CARE</div>
+  <form id="fl"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" id="go">Entrar</button><div class="err" id="er">${esc(erro)}</div></form>
+  <p><a href="#" id="esq" class="gold mut">Esqueci minha senha</a></p></div>`;
+  $('#fl').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;
+    try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)}catch(x){$('#er').textContent=msgErro(x);$('#go').disabled=false}};
+  $('#esq').onclick=async e=>{e.preventDefault();const m=$('#em').value.trim();if(!m){$('#er').textContent='Digite seu e-mail acima e toque de novo.';return}
+    try{await sendPasswordResetEmail(auth,m);$('#er').textContent='Enviamos um e-mail para redefinir a senha.'}catch(x){$('#er').textContent=msgErro(x)}};
+}
+
+onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];user=u;
+  if(!u){telaLogin();return}
+  isOwner=(u.email||'').toLowerCase()===DONO_EMAIL.toLowerCase();
+  try{
+    if(isOwner)perfil={nome:'Proprietário'};
+    else{const p=await getDoc(doc(db,'usuarios',u.uid));
+      if(!p.exists()||p.data().ativo===false){await signOut(auth);telaLogin('Acesso não autorizado. Fale com o proprietário.');return}
+      perfil=p.data()}
+  }catch(e){await signOut(auth);telaLogin('Não foi possível verificar seu acesso.');return}
+  const er=e=>{console.error(e);toast('Erro ao carregar dados')};
+  unsubs.push(onSnapshot(collection(db,'usuarios'),s=>{ops=s.docs.map(d=>({id:d.id,...d.data()}));render()},er));
+  unsubs.push(onSnapshot(collection(db,'clientes'),s=>{cls=s.docs.map(d=>({id:d.id,...d.data()}));if(tab==='novo'&&!draft)render();if(tab==='clientes')render()},er));
+  const q=isOwner?collection(db,'atendimentos'):query(collection(db,'atendimentos'),where('operadorId','==',u.uid));
+  unsubs.push(onSnapshot(q,s=>{ats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.criadoEm-a.criadoEm);render()},er));
+  render();
+});
+
+function render(){
+  if(!user)return;
+  if(tab==='novo'&&document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  $('#who').innerHTML=`${esc(perfil?.nome||'')}<br><a href="#" id="sair">sair</a>`;
+  $('#sair').onclick=e=>{e.preventDefault();signOut(auth)};
+  const tabs=isOwner?[['lista','Atendimentos'],['novo','Novo'],['clientes','Clientes'],['equipe','Equipe']]:[['lista','Meus carros'],['novo','Novo'],['clientes','Clientes']];
+  $('#nav').innerHTML=tabs.map(([k,n])=>`<button class="${tab===k?'on':''}" data-t="${k}">${n}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab!=='novo')draft=null;render()});
+  ({lista:vLista,novo:vNovo,clientes:vClientes,equipe:vEquipe})[tab]();
+}
+
+/* ---------- Fotos (guardadas comprimidas no próprio banco) ---------- */
+async function comprimir(file){
+  const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(file)});
+  const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.6);
+}
+async function fotoSrc(id){
+  if(fotoCache[id])return fotoCache[id];
+  const s=await getDoc(doc(db,'fotos',id));if(!s.exists())return'';
+  return fotoCache[id]=s.data().data;
+}
+function hidratar(root){root.querySelectorAll('img[data-fid]').forEach(async i=>{try{i.src=await fotoSrc(i.dataset.fid)}catch(e){}})}
+function ampliar(src){
+  const z=document.createElement('div');z.style.cssText='position:fixed;inset:0;background:#000;z-index:40;display:flex;align-items:center;justify-content:center;padding:8px';
+  const im=document.createElement('img');im.src=src;im.alt='Foto ampliada';im.style.cssText='max-width:100%;max-height:100%;object-fit:contain';
+  const b=document.createElement('button');b.textContent='Fechar';b.className='btn ghost sm';b.style.cssText='position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;background:#000a';
+  z.append(im,b);z.onclick=()=>z.remove();document.body.appendChild(z);
+}
+
+/* ---------- Lista ---------- */
+function vLista(){
+  let l=ats,h='';
+  if(isOwner){
+    const ch=[['todos','Todos'],...ops.filter(o=>o.ativo!==false).map(o=>[o.id,o.nome])];
+    h+=`<div class="chips">${ch.map(([k,n])=>`<button class="chip ${filtro===k?'on':''}" data-f="${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
+    if(filtro!=='todos')l=l.filter(a=>a.operadorId===filtro);
+  }
+  h+=`<div class="stat"><div><span class="mut">Veículos</span><b>${l.length}</b></div><div><span class="mut">Faturado</span><b>${brl(l.reduce((s,a)=>s+total(a),0))}</b></div></div>`;
+  h+=l.length?l.map(a=>`<div class="card" data-a="${a.id}" style="cursor:pointer"><div class="row"><div><b>${esc(a.veiculo)}</b> <span class="mut">${esc(a.placa)}</span><div class="mut">${esc(a.clienteNome)}</div></div><span class="tag ${a.status==='concluido'?'ok':'go'}">${a.status==='concluido'?'Concluído':'Em andamento'}</span></div><div class="row mut" style="margin-top:8px"><span>${esc(a.operadorNome)} · ${fdate(a.criadoEm)}</span><b class="gold">${brl(total(a))}</b></div></div>`).join(''):'<div class="empty">Nenhum atendimento ainda. Toque em “Novo” para registrar o primeiro veículo.</div>';
+  $('#app').innerHTML=h;
+  $('#app').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;render()});
+  $('#app').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>detalhe(b.dataset.a));
+}
+function detalhe(id){
+  const a=ats.find(x=>x.id===id);if(!a)return;
+  const ph=arr=>(arr||[]).length?`<div class="photos">${arr.map(f=>`<img data-fid="${esc(f)}" alt="Foto do veículo">`).join('')}</div>`:'<div class="mut">Sem fotos</div>';
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div><div class="row"><h2>${esc(a.veiculo)} <span class="mut">${esc(a.placa)}</span></h2><button class="btn ghost sm" id="x">Fechar</button></div>
+  <div class="mut">${esc(a.clienteNome)} ${a.clienteTel?'· '+esc(a.clienteTel):''}<br>Operador: <b class="gold">${esc(a.operadorNome)}</b> · ${fdate(a.criadoEm)}</div>
+  <h3>Entrada</h3>${ph(a.fotosEntrada)}<p>${esc(a.obsEntrada)||'<span class="mut">Sem observações</span>'}</p>
+  <h3>Serviços realizados</h3>${(a.servicos||[]).map(s=>`<div class="row"><span>${esc(s.desc)}</span><span>${brl(s.valor)}</span></div>`).join('')||'<span class="mut">Nenhum serviço informado</span>'}
+  <div class="row" style="margin-top:8px"><b>Total</b><b class="gold">${brl(total(a))}</b></div>
+  <h3>Saída</h3>${ph(a.fotosSaida)}<p>${esc(a.obsSaida)||'<span class="mut">Sem observações</span>'}</p><div id="acoes"></div></div>`;
+  document.body.appendChild(m);hidratar(m);
+  $('#x').onclick=()=>m.remove();
+  m.addEventListener('click',e=>{if(e.target.matches('img[data-fid]')&&e.target.src)ampliar(e.target.src)});
+  if(a.status!=='concluido'){
+    $('#acoes').innerHTML='<button class="btn" id="edit">Adicionar fotos de saída e concluir</button>';
+    $('#edit').onclick=()=>{m.remove();tab='novo';draft={...a,editando:true,servicos:(a.servicos||[]).length?a.servicos.map(s=>({...s})):[{desc:'',valor:''}],fotosEntrada:[...(a.fotosEntrada||[])],fotosSaida:[...(a.fotosSaida||[])]};render()};
+  }
+  if(isOwner){const d=document.createElement('button');d.className='btn ghost';d.textContent='Excluir atendimento';
+    d.onclick=async()=>{if(d.dataset.c){try{await deleteDoc(doc(db,'atendimentos',id));m.remove();toast('Excluído')}catch(e){toast('Não foi possível excluir')}}else{d.dataset.c=1;d.textContent='Toque de novo para confirmar'}};
+    $('#acoes').appendChild(d)}
+}
+
+/* ---------- Novo / concluir ---------- */
+function fotosUI(t,arr){
+  const k=t==='E'?'fotosEntrada':'fotosSaida';
+  return `<div class="photos">${arr.map((f,i)=>`<div style="position:relative"><img data-fid="${esc(f)}" alt="Foto"><button type="button" data-rm="${k}:${i}" aria-label="Remover foto" style="position:absolute;top:2px;right:2px;background:#000a;color:#fff;border:0;border-radius:50%;width:22px;height:22px">×</button></div>`).join('')}<label class="add">+ Foto<input id="f${t}" type="file" accept="image/*" multiple hidden></label></div>`;
+}
+function vNovo(){
+  if(!draft)draft={servicos:[{desc:'',valor:''}],fotosEntrada:[],fotosSaida:[]};
+  const d=draft,ed=!!d.editando;
+  $('#app').innerHTML=`<h2>${ed?'Concluir atendimento':'Novo atendimento'}</h2>
+  ${ed?`<div class="mut">${esc(d.veiculo)} · ${esc(d.clienteNome)}</div>`:`<label>Cliente cadastrado</label><select id="cSel"><option value="">+ Novo cliente</option>${cls.map(c=>`<option value="${esc(c.id)}" ${d.clienteId===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
+  <label>Nome do cliente</label><input id="cNome" value="${esc(d.clienteNome)}">
+  <label>Telefone / WhatsApp</label><input id="cTel" inputmode="tel" value="${esc(d.clienteTel)}">
+  <label>Veículo (modelo e cor)</label><input id="vei" value="${esc(d.veiculo)}">
+  <label>Placa</label><input id="placa" value="${esc(d.placa)}" style="text-transform:uppercase">`}
+  <h3>Fotos de entrada</h3>${fotosUI('E',d.fotosEntrada)}
+  <label>Observações da entrada (riscos, amassados, pertences…)</label><textarea id="obsE">${esc(d.obsEntrada)}</textarea>
+  <h3>Serviços realizados</h3><div id="svs"></div><button type="button" class="btn ghost sm" id="addS" style="margin-top:10px">+ Serviço</button>
+  <h3>Fotos de saída</h3>${fotosUI('S',d.fotosSaida)}
+  <label>Observações da saída</label><textarea id="obsS">${esc(d.obsSaida)}</textarea>
+  <div class="row" style="margin-top:14px"><b>Total</b><b class="gold" id="tot"></b></div>
+  <button class="btn" id="salvar">${ed?'Salvar e concluir':'Salvar atendimento'}</button>`;
+  hidratar($('#app'));
+  const sv=()=>{$('#svs').innerHTML=d.servicos.map((s,i)=>`<div class="sv"><input placeholder="Ex.: Polimento técnico" data-d="${i}" value="${esc(s.desc)}"><input inputmode="decimal" placeholder="R$" data-v="${i}" value="${esc(s.valor)}"><button type="button" data-r="${i}" aria-label="Remover">×</button></div>`).join('');
+    $('#svs').querySelectorAll('[data-d]').forEach(e=>e.oninput=()=>d.servicos[e.dataset.d].desc=e.value);
+    $('#svs').querySelectorAll('[data-v]').forEach(e=>e.oninput=()=>{d.servicos[e.dataset.v].valor=e.value.replace(',','.');$('#tot').textContent=brl(total(d))});
+    $('#svs').querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{d.servicos.splice(e.dataset.r,1);if(!d.servicos.length)d.servicos.push({desc:'',valor:''});sv()});
+    $('#tot').textContent=brl(total(d))};
+  sv();$('#addS').onclick=()=>{d.servicos.push({desc:'',valor:''});sv()};
+  const bind=(id,k)=>{const e=$(id);if(e)e.oninput=()=>d[k]=e.value};
+  bind('#cNome','clienteNome');bind('#cTel','clienteTel');bind('#vei','veiculo');bind('#placa','placa');bind('#obsE','obsEntrada');bind('#obsS','obsSaida');
+  const cs=$('#cSel');if(cs)cs.onchange=()=>{const c=cls.find(x=>x.id===cs.value);d.clienteId=c?.id||null;if(c){d.clienteNome=c.nome;d.clienteTel=c.tel;if(c.veiculo)d.veiculo=c.veiculo;if(c.placa)d.placa=c.placa}else{d.clienteNome=d.clienteTel=''}const y=scrollY;vNovo();scrollTo(0,y)};
+  ['E','S'].forEach(t=>{const f=$('#f'+t);f.onchange=async()=>{
+    const k=t==='E'?'fotosEntrada':'fotosSaida';toast('Enviando fotos…');
+    try{for(const file of f.files){const data=await comprimir(file);const ref=doc(collection(db,'fotos'));await setDoc(ref,{data,por:user.uid,criadoEm:Date.now()});fotoCache[ref.id]=data;d[k].push(ref.id)}}
+    catch(e){console.error(e);toast('Falha ao enviar a foto. Tente de novo.')}
+    const y=scrollY;vNovo();scrollTo(0,y)}});
+  $('#app').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.rm.split(':');d[k].splice(i,1);const y=scrollY;vNovo();scrollTo(0,y)});
+  $('#app').addEventListener('click',e=>{if(e.target.matches('img[data-fid]')&&e.target.src)ampliar(e.target.src)});
+  $('#salvar').onclick=salvar;
+}
+const newId=()=>doc(collection(db,'atendimentos')).id;
+async function salvar(){
+  const d=draft,btn=$('#salvar');
+  if(!d.editando&&(!d.clienteNome?.trim()||!d.veiculo?.trim())){toast('Informe o cliente e o veículo');return}
+  btn.disabled=true;
+  try{
+    let cid=d.clienteId||'';
+    if(!d.editando&&!cid){cid=doc(collection(db,'clientes')).id;await setDoc(doc(db,'clientes',cid),{nome:d.clienteNome.trim(),tel:d.clienteTel||'',veiculo:d.veiculo,placa:(d.placa||'').toUpperCase()})}
+    const id=d.id||newId();
+    await setDoc(doc(db,'atendimentos',id),{
+      clienteId:cid,clienteNome:d.clienteNome||'',clienteTel:d.clienteTel||'',veiculo:d.veiculo||'',placa:(d.placa||'').toUpperCase(),
+      operadorId:d.operadorId||user.uid,operadorNome:d.operadorNome||perfil.nome,
+      fotosEntrada:d.fotosEntrada||[],fotosSaida:d.fotosSaida||[],obsEntrada:d.obsEntrada||'',obsSaida:d.obsSaida||'',
+      servicos:(d.servicos||[]).filter(s=>s.desc?.trim()).map(s=>({desc:s.desc.trim(),valor:Number(s.valor)||0})),
+      status:(d.editando||(d.fotosSaida||[]).length)?'concluido':'andamento',criadoEm:d.criadoEm||Date.now()});
+    draft=null;tab='lista';toast('Atendimento salvo');render();
+  }catch(e){console.error(e);btn.disabled=false;toast('Não foi possível salvar. Verifique a conexão.')}
+}
+
+/* ---------- Clientes e equipe ---------- */
+function vClientes(){
+  $('#app').innerHTML=`<h2>Clientes</h2>`+(cls.length?[...cls].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>{const n=ats.filter(a=>a.clienteId===c.id).length;return `<div class="card"><div class="row"><b>${esc(c.nome)}</b><span class="tag">${n} atend.</span></div><div class="mut">${esc(c.veiculo)} ${esc(c.placa)}<br>${esc(c.tel)}</div></div>`}).join(''):'<div class="empty">Os clientes aparecem aqui quando você registra o primeiro atendimento.</div>');
+}
+function vEquipe(){
+  $('#app').innerHTML=`<h2>Operadores</h2>`+ops.map(o=>{const l=ats.filter(a=>a.operadorId===o.id);const off=o.ativo===false;
+    return `<div class="card"><div class="row"><div><b>${esc(o.nome)}</b> ${off?'<span class="tag">Desativado</span>':''}<div class="mut">${esc(o.email)}<br>${l.length} veículos · ${brl(l.reduce((s,a)=>s+total(a),0))}</div></div><button class="btn ghost sm" data-tg="${esc(o.id)}">${off?'Reativar':'Desativar'}</button></div></div>`}).join('')
+  +`<h3>Novo operador</h3><label>Nome</label><input id="opN"><label>E-mail de acesso</label><input id="opE" type="email" autocomplete="off"><label>Senha inicial (mínimo 6 caracteres)</label><input id="opS" type="text" autocomplete="off"><button class="btn" id="opA">Cadastrar operador</button><p class="mut">Passe o e-mail e a senha ao operador. Ele entra pelo link do app.</p>`;
+  $('#opA').onclick=async()=>{
+    const nome=$('#opN').value.trim(),email=$('#opE').value.trim(),senha=$('#opS').value;
+    if(!nome||!email||senha.length<6){toast('Preencha nome, e-mail e senha (6+ caracteres)');return}
+    $('#opA').disabled=true;let sec;
+    try{sec=initializeApp(CONFIG,'sec'+Date.now());const a2=getAuth(sec);
+      const c=await createUserWithEmailAndPassword(a2,email,senha);
+      await setDoc(doc(db,'usuarios',c.user.uid),{nome,email,ativo:true});
+      await signOut(a2);toast('Operador cadastrado')}
+    catch(e){toast(msgErro(e));$('#opA').disabled=false}
+    finally{if(sec)deleteApp(sec)}
+  };
+  $('#app').querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{const o=ops.find(x=>x.id===b.dataset.tg);
+    try{const{id:_i,...resto}=o;await setDoc(doc(db,'usuarios',o.id),{...resto,ativo:o.ativo===false});toast(o.ativo===false?'Reativado':'Desativado')}catch(e){toast('Não foi possível alterar')}});
+}
+</script>
+</body>
+</html>
